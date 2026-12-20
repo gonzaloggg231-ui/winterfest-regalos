@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Winterfest Presents · Family Guy | Fan demo</title><meta name="description" content="Interactive Winterfest fan demo. Local previews only."><link rel="icon" href="data:,"><link rel="preload" as="script" href="winterfest.js">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+@font-face{font-family:Fest;src:url(assets/font.ttf)}
+@font-face{font-family:Heading;src:url(assets/heading.ttf)}
+@font-face{font-family:Buttons;src:url(assets/buttons.ttf)}
+@font-face{font-family:Regular;src:url(assets/regular.ttf)}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body,html{background:#050711;margin:0;height:100%;overflow:hidden;color:white;font-family:Regular,sans-serif}
+body{display:grid;place-items:center}
+main{width:min(100vw,152.285vh);aspect-ratio:2266/1488;position:relative;overflow:hidden;container-type:inline-size}
+canvas,#hit,#glass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pad{cursor:grab;position:absolute;inset:0;outline:none}
+#pad:active{cursor:grabbing}
+button{background:none;font:inherit;border:none;color:inherit;cursor:pointer;padding:0;outline:none}
+#hit button{position:absolute;pointer-events:auto;border-radius:.9cqw}
+#hit button:focus-visible{outline:.3cqw solid #fff;box-shadow:0 0 .5cqw #50dfff}
+#hit button:not(.clear):active{background:#fff3}
+@media(hover:hover){#hit button:not(.clear):hover{box-shadow:0 0 .22cqw .1cqw #fffd;background:#fff1}}
+#sheet{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:linear-gradient(120deg,#010416a1,#09224898);backdrop-filter:blur(8px)}
+[hidden]{display:none!important}
+article{background:linear-gradient(145deg,#1265a0,#0c2146 85%);box-shadow:0 .6cqw 4cqw #0006;border-radius:2cqw;padding:2.7cqw 3.4cqw;max-width:63cqw;font:1.58cqw/1.40 Regular}
+h1{font:4.2cqw Heading;margin:0}
+p{margin:.8cqw 0;color:#dcf1ff}
+article button{font:1.5cqw Buttons;background:#daeaff;color:#102149;border-radius:.8cqw;padding:.85cqw 1.5cqw;margin:1cqw .6cqw 0 0}
+article button:hover,article button:focus-visible{background:#ffd923}
+#note{position:absolute;max-width:80%;top:11%;left:50%;transform:translateX(-50%);background:#081431e8;border-radius:1cqw;font:1.52cqw Buttons;padding:1cqw 1.6cqw;pointer-events:none;z-index:6}
+#note:empty{display:none}
+#islandCode{position:absolute;top:12%;left:3%;width:1px;height:1px;font-size:16px;pointer-events:none;opacity:0;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;outline:0;border:0;user-select:text;-webkit-user-select:text}
+#hit button.continue{border-radius:0}
+#hit button.continue:active{background:rgba(255,255,255,.24)}
+#stage[data-state=search] #pad{cursor:default}
+#start{position:absolute;inset:0;display:grid;place-items:center;font:3cqw Heading;background:#0a2446}
+</style></head>
+<body><main id="stage" aria-label="Winterfest Presents">
+<canvas id="back"></canvas><canvas id="models"></canvas><canvas id="hud"></canvas>
+<div id="pad" aria-label="Drag to look around or rotate a gift. Scroll or pinch to zoom." tabindex="0"></div><div id="hit"></div>
+<input id="islandCode" type="text" aria-label="Island code" maxlength="64" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" tabindex="-1" hidden>
+<div id="sheet" hidden><article role="dialog" aria-modal="true"><h1></h1><div id="body"></div><div id="options"></div></article></div>
+<div id="note" role="status"></div><div id="start">Connecting...</div>
+</main>
+<script>window.FILM={"fg_brian":"film/fg_brian.mp4","fg_chip":"film/fg_chip.mp4","fg_dice":"film/fg_dice.mp4","fg_giggle":"film/fg_giggle.mp4","fg_glenn":"film/fg_glenn.mp4","fg_knee":"film/fg_knee.mp4","fg_peter":"film/fg_peter.mp4","fg_plush":"film/fg_plush.mp4","fg_santa":"film/fg_santa.mp4","fg_stewie":"film/fg_stewie.mp4","jump":"film/jump.mp4","lounge":"film/lounge.mp4","menu":"film/menu.mp4","outside":"film/outside.mp4","room":"film/room.mp4","snow":"film/snow.mp4","visit":"film/visit.mp4","wheel":"film/wheel.mp4"}</script>
+<script>window.ASSETS={"aqua":"assets/aqua.jpg","armchair":"assets/armchair.jpg","banister":"assets/banister.jpg","bench":"assets/bench.jpg","benchDay":"assets/benchDay.jpg","brick":"assets/brick.jpg","cabin":"assets/cabin.jpg","candy":"assets/candy.jpg","carpet":"assets/carpet.jpg","chair":"assets/chair.jpg","chairDay":"assets/chairDay.jpg","claim":"assets/claim.jpg","claimed":"assets/claimed.jpg","clock":"assets/clock.jpg","console":"assets/console.jpg","corner":"assets/corner.jpg","cushion":"assets/cushion.jpg","dayroom":"assets/dayroom.jpg","dayUI":"assets/dayUI.jpg","digits":"assets/digits.jpg","discover":"assets/discover.jpg","door":"assets/door.jpg","east":"assets/east.jpg","emoteWheel":"assets/emoteWheel.jpg","errorrx":"assets/errorrx.png","evergreens":"assets/evergreens.jpg","expressions":"assets/expressions.jpg","fgCards":"assets/fgCards.webp","fgWinter":"assets/fgWinter.webp","fg_brian":"assets/fg_brian.webp","fg_chip":"assets/fg_chip.webp","fg_dice":"assets/fg_dice.webp","fg_giggle":"assets/fg_giggle.webp","fg_glenn":"assets/fg_glenn.webp","fg_knee":"assets/fg_knee.webp","fg_ostrich":"assets/fg_ostrich.webp","fg_peter":"assets/fg_peter.webp","fg_plush":"assets/fg_plush.webp","fg_santa":"assets/fg_santa.webp","fg_stewie":"assets/fg_stewie.webp","fir":"assets/fir.jpg","fire":"assets/fire.mp3","firewood":"assets/firewood.jpg","fish":"assets/fish.jpg","floorStrip":"assets/floorStrip.jpg","foyer":"assets/foyer.jpg","garland":"assets/garland.jpg","glow":"assets/glow.jpg","gold":"assets/gold.jpg","got":"assets/got.mp3","green":"assets/green.jpg","hall":"assets/hall.jpg","hearthDay":"assets/hearthDay.jpg","hearthGold":"assets/hearthGold.jpg","hold":"assets/hold.mp3","inside":"assets/inside.mp3","insideDoor":"assets/insideDoor.jpg","interior":"assets/interior.jpg","jamb":"assets/jamb.jpg","keyboard":"assets/keyboard.jpg","landing":"assets/landing.jpg","large":"assets/large.jpg","lean":"assets/lean.jpg","leftFloor":"assets/leftFloor.jpg","lime":"assets/lime.jpg","lobby":"assets/lobby.jpg","lodge":"assets/lodge.mp3","lookup":"assets/lookup.jpg","magic":"assets/magic.mp3","mantel":"assets/mantel.jpg","menu":"assets/menu.jpg","niche":"assets/niche.jpg","ottoman":"assets/ottoman.jpg","outside":"assets/outside.jpg","outsideClean":"assets/outsideClean.jpg","pine":"assets/pine.jpg","porch":"assets/porch.jpg","portal":"assets/portal.jpg","rail":"assets/rail.jpg","rightFloor":"assets/rightFloor.jpg","roomUI":"assets/roomUI.jpg","ruby":"assets/ruby.jpg","rug":"assets/rug.jpg","rugDay":"assets/rugDay.jpg","scan_brian":"assets/scan_brian.webp","scan_peter":"assets/scan_peter.webp","scan_santa":"assets/scan_santa.webp","scan_stewie":"assets/scan_stewie.webp","seat":"assets/seat.jpg","shake":"assets/shake.mp3","sideLight":"assets/sideLight.jpg","sideTable":"assets/sideTable.jpg","sleigh":"assets/sleigh.jpg","small":"assets/small.jpg","snow":"assets/snow.jpg","snowman":"assets/snowman.jpg","snowtree":"assets/snowtree.jpg","sofa":"assets/sofa.jpg","stockings":"assets/stockings.jpg","stoop":"assets/stoop.jpg","stove":"assets/stove.jpg","treeSide":"assets/treeSide.jpg","turn":"assets/turn.mp3","twilight":"assets/twilight.jpg","wallStrip":"assets/wallStrip.jpg","welcome":"assets/welcome.jpg","west":"assets/west.jpg","wind":"assets/wind.mp3","window":"assets/window.jpg","wing":"assets/wing.svg","yard":"assets/yard.jpg"}</script>
+<script>let count=0;window.markReady=()=>document.getElementById("start").textContent="Loading "+Math.round(100*++count/102)+"%"</script><script defer src="winterfest.js"></script>
+</body></html>

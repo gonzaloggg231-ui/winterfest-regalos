@@ -17,21 +17,20 @@ canvas,#hit,#glass{position:absolute;inset:0;width:100%;height:100%;pointer-even
 #pad:active{cursor:grabbing}
 button{background:none;font:inherit;border:none;color:inherit;cursor:pointer;padding:0;outline:none}
 #hit button{position:absolute;pointer-events:auto;border-radius:.9cqw}
-#hit button:focus-visible{outline:.3cqw solid #fff;box-shadow:0 0 .5cqw #50dfff}
-#hit button:not(.clear):active{background:#fff3}
-@media(hover:hover){#hit button:not(.clear):hover{box-shadow:0 0 .22cqw .1cqw #fffd;background:#fff1}}
+#hit button,#hit button:is(:active,:hover,:focus,:focus-visible){appearance:none;-webkit-appearance:none;background:transparent;border:0;box-shadow:none;outline:none;-webkit-tap-highlight-color:transparent}
+#stage[data-tab] #hit button:focus-visible{outline:.2cqw solid #ffd943;outline-offset:-.22cqw}
 #sheet{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:linear-gradient(120deg,#010416a1,#09224898);backdrop-filter:blur(8px)}
 [hidden]{display:none!important}
 article{background:linear-gradient(145deg,#1265a0,#0c2146 85%);box-shadow:0 .6cqw 4cqw #0006;border-radius:2cqw;padding:2.7cqw 3.4cqw;max-width:63cqw;font:1.58cqw/1.40 Regular}
 h1{font:4.2cqw Heading;margin:0}
 p{margin:.8cqw 0;color:#dcf1ff}
 article button{font:1.5cqw Buttons;background:#daeaff;color:#102149;border-radius:.8cqw;padding:.85cqw 1.5cqw;margin:1cqw .6cqw 0 0}
-article button:hover,article button:focus-visible{background:#ffd923}
+main[data-tab] article button:focus-visible{background:#ffd923}
 #note{position:absolute;max-width:80%;top:11%;left:50%;transform:translateX(-50%);background:#081431e8;border-radius:1cqw;font:1.52cqw Buttons;padding:1cqw 1.6cqw;pointer-events:none;z-index:6}
 #note:empty{display:none}
 #islandCode{position:absolute;top:12%;left:3%;width:1px;height:1px;font-size:16px;pointer-events:none;opacity:0;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent;outline:0;border:0;user-select:text;-webkit-user-select:text}
 #hit button.continue{border-radius:0}
-#hit button.continue:active{background:rgba(255,255,255,.24)}
+
 #stage[data-state=search] #pad{cursor:default}
 #start{position:absolute;inset:0;display:grid;place-items:center;font:3cqw Heading;background:#0a2446}
 </style></head>
